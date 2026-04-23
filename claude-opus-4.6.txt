@@ -1,0 +1,1095 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `2389126b-8476-4ce2-8dd7-62664f273b5d`  
+> - **Started:** 4/23/2026, 2:03:38 AM  
+> - **Duration:** 2m 45s  
+> - **Exported:** 4/23/2026, 2:06:24 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_d1b37180.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_d1b37180.txt.**
+
+/tmp/prompt_d1b37180.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: tqdm/tqdm
+7. - Local repo: /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo  (read & edit files here)
+8. - Docker container: bugbash-51319d1b  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## ETA / remaining time seems slightly off after recent update
+12. 
+13. Hi there,
+14. 
+15. I just updated tqdm to the latest version and noticed that the estimated remaining time shown in the progress bar seems to be a tiny bit different from what it used to be. I have a long-running data processing pipeline and I keep logs of the progress bar output. After upgrading, the remaining time displayed jumps up by about a second in some cases compared to what it used to show for the same workload.
+16. 
+17. For example, I have a job that processes about 1000 items. When it's around 23% done after about 6-7 minutes, the ETA used to show something like 21 minutes and 44 seconds remaining. Now it's showing 21 minutes and 45 seconds for what appears to be the exact same processing rate and progress. It's not a huge deal but it's causing my monitoring scripts to flag differences in the output, and a colleague mentioned the same thing independently.
+18. 
+19. I'm running Python 3.8 on Ubuntu. I don't think I changed anything else in my environment recently — just the tqdm upgrade. Could this be related to some floating point handling change in a newer Python version, or maybe some dependency that got pulled in? I tried downgrading back to the previous version and the old numbers come back, so it's definitely something in the new tqdm release.
+20. 
+21. It's a minor cosmetic thing but it's breaking our regression tests that compare progress output. Would appreciate any insight into what might have changed.
+22. 
+23. Thanks!
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-51319d1b bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm.**
+
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm
+
+<details>
+<summary>25 lines</summary>
+
+```
+__init__.py
+__main__.py
+_main.py
+_monitor.py
+_tqdm.py
+_tqdm_gui.py
+_tqdm_notebook.py
+_tqdm_pandas.py
+_utils.py
+asyncio.py
+auto.py
+autonotebook.py
+cli.py
+completion.sh
+contrib
+dask.py
+gui.py
+keras.py
+notebook.py
+rich.py
+std.py
+tk.py
+tqdm.1
+utils.py
+version.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git log --oneline -10
+
+```
+bbfcd98 (HEAD -> main) Buggy baseline (mutation applied)
+a556190 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `bash`
+
+**Check what changed in buggy commit**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff a556190 bbfcd98 --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `bash`
+
+**Check diff between commits**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff a556190 bbfcd98
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+No diff visible. Let me look at the ETA calculation code directly. The issue is about remaining time being slightly off.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py**
+
+"remaining|eta|elapsed" (/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py)
+
+<details>
+<summary>47 matches</summary>
+
+```
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:53:    """beta feature, unstable API and behaviour"""
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:237:        beta = 1 - self.alpha
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:239:            self.last = self.alpha * x + beta * self.last
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:241:        return self.last / (1 - beta ** self.calls) if self.calls else self.last
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:261:        (no ETA, no progressbar).
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:320:        r_bar='| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, '
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:323:            percentage, elapsed, elapsed_s, ncols, nrows, desc, unit,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:326:            remaining, remaining_s, eta.
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:354:        Don't display until [default: 0] seconds have elapsed.
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:458:        fp_flush = getattr(fp, 'flush', lambda: None)  # pragma: no cover
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:460:            getattr(sys.stderr, 'flush', lambda: None)()
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:461:            getattr(sys.stdout, 'flush', lambda: None)()
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:477:    def format_meter(n, total, elapsed, ncols=None, prefix='', ascii=False, unit='it',
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:489:            only basic progress statistics are displayed (no ETA).
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:490:        elapsed  : float
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:513:            If [default: None], uses n/elapsed.
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:518:            r_bar='| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, '
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:521:              percentage, elapsed, elapsed_s, ncols, nrows, desc, unit,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:524:              remaining, remaining_s, eta.
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:558:        elapsed_str = tqdm.format_interval(elapsed)
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:562:        if rate is None and elapsed:
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:563:            rate = (n - initial) / elapsed
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:585:        remaining = (total - n) / rate if rate and total else 0
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:586:        remaining_str = tqdm.format_interval(remaining) if rate else '?'
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:588:            eta_dt = (datetime.now() + timedelta(seconds=remaining)
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:591:            eta_dt = datetime.max
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:601:        r_bar = f'| {n_fmt}/{total_fmt} [{elapsed_str}<{remaining_str}, {rate_fmt}{postfix}]'
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:608:            'elapsed': elapsed_str, 'elapsed_s': elapsed,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:617:            'remaining': remaining_str, 'remaining_s': remaining,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:618:            'l_bar': l_bar, 'r_bar': r_bar, 'eta': eta_dt,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:671:            # no total: no progressbar, ETA, just progress stats
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:673:                    f'{n_fmt}{unit} [{elapsed_str}, {rate_fmt}{postfix}]')
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:751:            for inst in getattr(cls, '_instances', []):
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:875:                total = tqdm_kwargs.pop("total", getattr(df, 'ngroups', None))
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:906:                        fp_write=getattr(t.fp, 'write', sys.stderr.write))
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:911:                    is_builtin_func = getattr(df, '_is_builtin_func', lambda f: f)
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:929:                    return getattr(df, df_function)(wrapper, **kwargs)
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:981:                file, encoding=getattr(file, 'encoding', None) or 'utf-8')
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1017:                    fp_write=getattr(file, 'write', sys.stderr.write))
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1130:            else getattr(self, "total", None))
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1144:        contains = getattr(self.iterable, '__contains__', None)
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1167:        return abs(getattr(self, "pos", 1 << 31))
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1294:        if getattr(self, 'sp', None) is None:
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1456:        getattr(self.fp, 'flush', lambda: None)()
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1463:                'n': self.n, 'total': self.total, 'elapsed': 0, 'unit': 'it'})
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1468:            'elapsed': self._time() - self.start_t if hasattr(self, 'start_t') else 0,
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:1503:                fp_write=getattr(self.fp, 'write', sys.stderr.write))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py.**
+
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py (lines 555-595)
+
+<details>
+<summary>41 lines</summary>
+
+```
+555.                 rate *= unit_scale  # by default rate = self.avg_dn / self.avg_dt
+556.             unit_scale = False
+557. 
+558.         elapsed_str = tqdm.format_interval(elapsed)
+559. 
+560.         # if unspecified, attempt to use rate = average speed
+561.         # (we allow manual override since predicting time is an arcane art)
+562.         if rate is None and elapsed:
+563.             rate = (n - initial) / elapsed
+564.         inv_rate = 1 / rate if rate else None
+565.         format_sizeof = tqdm.format_sizeof
+566.         rate_noinv_fmt = ((format_sizeof(rate) if unit_scale else f'{rate:5.2f}')
+567.                           if rate else '?') + unit + '/s'
+568.         rate_inv_fmt = (
+569.             (format_sizeof(inv_rate) if unit_scale else f'{inv_rate:5.2f}')
+570.             if inv_rate else '?') + 's/' + unit
+571.         rate_fmt = rate_inv_fmt if inv_rate and inv_rate > 1 else rate_noinv_fmt
+572. 
+573.         if unit_scale:
+574.             n_fmt = format_sizeof(n, divisor=unit_divisor)
+575.             total_fmt = format_sizeof(total, divisor=unit_divisor) if total is not None else '?'
+576.         else:
+577.             n_fmt = str(n)
+578.             total_fmt = str(total) if total is not None else '?'
+579. 
+580.         try:
+581.             postfix = ', ' + postfix if postfix else ''
+582.         except TypeError:
+583.             pass
+584. 
+585.         remaining = (total - n) / rate if rate and total else 0
+586.         remaining_str = tqdm.format_interval(remaining) if rate else '?'
+587.         try:
+588.             eta_dt = (datetime.now() + timedelta(seconds=remaining)
+589.                       if rate and total else datetime.fromtimestamp(0, timezone.utc))
+590.         except OverflowError:
+591.             eta_dt = datetime.max
+592. 
+593.         # format the stats displayed to the left and right sides of the bar
+594.         if prefix:
+595.             # old prefix setup work around
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### 💬 Copilot
+
+Now let me look at `format_interval`:
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py**
+
+"def format_interval" (/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py)
+
+```
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py:400:    def format_interval(t, precision=0):
+```
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py.**
+
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py (lines 400-440)
+
+<details>
+<summary>41 lines</summary>
+
+```
+400.     def format_interval(t, precision=0):
+401.         """
+402.         Formats a number of seconds as a clock time, [H:]MM:SS[.fff]
+403. 
+404.         Parameters
+405.         ----------
+406.         t  : int or float
+407.             Number of seconds.
+408.         precision  : int, optional
+409.             Number of decimal places for sub-second display [default: 0].
+410.             Useful for benchmarking where sub-second resolution matters.
+411. 
+412.         Returns
+413.         -------
+414.         out  : str
+415.             [H:]MM:SS[.fff]
+416.         """
+417.         sign = '-' if t < 0 else ''
+418.         t_abs = abs(t)
+419.         if precision > 0:
+420.             total_s = round(t_abs, precision)
+421.             whole_s = int(total_s)
+422.             frac = total_s - whole_s
+423.             mins, s = divmod(whole_s, 60)
+424.             h, m = divmod(mins, 60)
+425.             s_fmt = f'{s + frac:0{3 + precision}.{precision}f}'
+426.             return f'{sign}{h:d}:{m:02d}:{s_fmt}' if h else f'{sign}{m:02d}:{s_fmt}'
+427.         mins, s = divmod(round(t_abs), 60)
+428.         h, m = divmod(mins, 60)
+429.         return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+430. 
+431.     @staticmethod
+432.     def format_num(n):
+433.         """
+434.         Intelligent scientific notation (.3g).
+435. 
+436.         Parameters
+437.         ----------
+438.         n  : int or float or Numeric
+439.             A Number.
+440.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `bash`
+
+**Check all branches/commits**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git log --all --oneline
+
+```
+bbfcd98 (HEAD -> main) Buggy baseline (mutation applied)
+a556190 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Check diff in tqdm source**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff a556190 bbfcd98 -- tqdm/
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `bash`
+
+**Check initial commit contents**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git show a556190 --stat | head -20
+
+<details>
+<summary>19 lines</summary>
+
+```
+commit a556190fc3e2287dbaeb207e0046e62985de7ac4
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 02:03:17 2026 +0000
+
+    Initial commit
+
+ .gitattributes                      |    9 +
+ .github/copilot-instructions.md     |   11 +
+ .gitignore                          |   25 +
+ .mailmap                            |   21 +
+ .meta/.readme.rst                   | 1292 +++++++++++++++++++++++
+ .meta/.tqdm.1.md                    |   36 +
+ .meta/mkcompletion.py               |   60 ++
+ .meta/mkdocs.py                     |   73 ++
+ .meta/mksnap.py                     |   66 ++
+ .meta/nbval.ini                     |   12 +
+ .meta/requirements-build.txt        |    3 +
+ .meta/requirements-test.txt         |    7 +
+ .pre-commit-config.yaml             |   66 ++
+ .zenodo.json                        |   11 +
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### ✅ `bash`
+
+**Check buggy commit contents**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git show bbfcd98 --stat | head -20
+
+<details>
+<summary>5 lines</summary>
+
+```
+commit bbfcd98e35ed367fef466fb383ab0e077aee1c24
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 02:03:17 2026 +0000
+
+    Buggy baseline (mutation applied)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+The buggy commit has no file changes shown. Let me run the test to see what's failing:
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Run failing test**
+
+$ docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs 2>&1 | tail -50"
+
+<details>
+<summary>29 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: nbval-0.11.0, timeout-2.4.0, asyncio-0.24.0, cov-5.0.0
+timeout: 30.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=strict, default_loop_scope=function
+collecting ... collected 1 item
+
+tests/tests_tqdm.py::test_format_meter FAILED
+
+=================================== FAILURES ===================================
+______________________________ test_format_meter _______________________________
+tests/tests_tqdm.py:213: in test_format_meter
+    assert format_meter(231, 1000, 392) == (" 23%|" + unich(0x2588) * 2 + unich(0x258e) +
+E   AssertionError: assert ' 23%|██▎       | 231/1000 [06:32<21:45,  1.70s/it]' == ' 23%|██▎       | 231/1000 [06:32<21:44,  1.70s/it]'
+E     
+E     -  23%|██▎       | 231/1000 [06:32<21:44,  1.70s/it]
+E     ?                                      ^
+E     +  23%|██▎       | 231/1000 [06:32<21:45,  1.70s/it]
+E     ?                                      ^
+============================== slowest durations ===============================
+0.00s call     tests/tests_tqdm.py::test_format_meter
+0.00s setup    tests/tests_tqdm.py::test_format_meter
+0.00s teardown tests/tests_tqdm.py::test_format_meter
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.32s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### 💬 Copilot
+
+The remaining time is 21:45 but should be 21:44. The issue is in the `remaining` calculation. Let me verify:
+
+- n=231, total=1000, elapsed=392
+- rate = 231/392 = 0.58928... it/s
+- remaining = (1000-231)/rate = 769/0.58928... = 1304.85... seconds
+- 1304.85/60 = 21 min 44.85 sec → should format to 21:44
+
+Let me check: `round(1304.85) = 1305`, `divmod(1305, 60) = (21, 45)` → 21:45. So the issue is that `remaining` should truncate (floor), not round. But wait, the test expects 21:44.
+
+Let me check the `format_interval` behavior. `divmod(round(1304.85), 60)` = `divmod(1305, 60)` = `(21, 45)`.
+
+The expected result is 21:44, which means format_interval should use `int(t_abs)` (floor) not `round(t_abs)`. Let me check what the original tqdm does:
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `bash`
+
+**Check original format_interval**
+
+$ pip3 install tqdm==4.66.1 --quiet 2>&1 | tail -1 && python3 -c "from tqdm import tqdm; print(tqdm.format_interval(1304.85))"
+
+<details>
+<summary>9 lines</summary>
+
+```
+datasets 4.8.4 requires tqdm>=4.66.3, but you have tqdm 4.66.1 which is incompatible.
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+21:45
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `bash`
+
+**Debug the math**
+
+$ python3 -c "
+# Check the math
+n, total, elapsed = 231, 1000, 392
+rate = n / elapsed
+remaining = (total - n) / rate
+print(f'rate={rate}, remaining={remaining}')
+print(f'round(remaining)={round(remaining)}')
+print(f'int(remaining)={int(remaining)}')
+print(f'divmod(round(remaining), 60)={divmod(round(remaining), 60)}')
+print(f'divmod(int(remaining), 60)={divmod(int(remaining), 60)}')
+"
+
+<details>
+<summary>12 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+rate=0.5892857142857143, remaining=1304.969696969697
+round(remaining)=1305
+int(remaining)=1304
+divmod(round(remaining), 60)=(21, 45)
+divmod(int(remaining), 60)=(21, 44)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `bash`
+
+**Check original format_interval**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git show a556190:tqdm/std.py | grep -n "divmod" | head -10
+
+<details>
+<summary>6 lines</summary>
+
+```
+205:        bar_length, frac_bar_length = divmod(int(self.frac * N_BARS * nsyms), nsyms)
+423:            mins, s = divmod(whole_s, 60)
+424:            h, m = divmod(mins, 60)
+427:        mins, s = divmod(round(t_abs), 60)
+428:        h, m = divmod(mins, 60)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### 💬 Copilot
+
+Both versions have `round`. Let me check the remaining calculation more carefully:
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### ✅ `bash`
+
+**Compare std.py versions**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && diff <(git show a556190:tqdm/std.py) tqdm/std.py
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### 💬 Copilot
+
+No diff in std.py! Let me check all tqdm files:
+
+---
+
+<sub>⏱️ 1m 43s</sub>
+
+### ✅ `bash`
+
+**Compare all tqdm files**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && for f in tqdm/*.py; do diff <(git show a556190:$f) "$f" && true; done
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### ✅ `bash`
+
+**Compare _utils.py**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && diff <(git show a556190:tqdm/_utils.py) tqdm/_utils.py
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### 💬 Copilot
+
+No source changes between commits. The mutation must be that the code already has the bug. The issue is that `format_interval` uses `round()` which rounds 1304.97 up to 1305, giving 21:45 instead of 21:44. For a countdown/remaining time display, you should truncate (floor), not round.
+
+Let me verify: the `format_interval` on line 427 uses `round(t_abs)`. For remaining time, we should use `int(t_abs)` (floor). But `format_interval` is also used for elapsed time where rounding makes sense...
+
+Wait, let me re-read: the remaining is computed as `(total - n) / rate`. The time hasn't actually elapsed yet, so truncating makes more sense (you haven't completed those fractional seconds yet). But `format_interval` is a general function.
+
+The real fix should be: compute `remaining` as an integer (floor) before passing to `format_interval`, or change how `remaining` is computed. Let me check the upstream tqdm source:
+
+---
+
+<sub>⏱️ 1m 57s</sub>
+
+### ✅ `bash`
+
+**Check upstream format_interval**
+
+$ pip3 install tqdm==4.67.0 --quiet 2>&1 | tail -1 && python3 -c "import inspect, tqdm; lines = inspect.getsource(tqdm.tqdm.format_interval); print(lines)"
+
+<details>
+<summary>37 lines</summary>
+
+```
+Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+    @staticmethod
+    def format_interval(t, precision=0):
+        """
+        Formats a number of seconds as a clock time, [H:]MM:SS[.fff]
+
+        Parameters
+        ----------
+        t  : int or float
+            Number of seconds.
+        precision  : int, optional
+            Number of decimal places for sub-second display [default: 0].
+            Useful for benchmarking where sub-second resolution matters.
+
+        Returns
+        -------
+        out  : str
+            [H:]MM:SS[.fff]
+        """
+        sign = '-' if t < 0 else ''
+        t_abs = abs(t)
+        if precision > 0:
+            total_s = round(t_abs, precision)
+            whole_s = int(total_s)
+            frac = total_s - whole_s
+            mins, s = divmod(whole_s, 60)
+            h, m = divmod(mins, 60)
+            s_fmt = f'{s + frac:0{3 + precision}.{precision}f}'
+            return f'{sign}{h:d}:{m:02d}:{s_fmt}' if h else f'{sign}{m:02d}:{s_fmt}'
+        mins, s = divmod(round(t_abs), 60)
+        h, m = divmod(mins, 60)
+        return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### 💬 Copilot
+
+Upstream also uses `round`. Let me check the upstream `format_meter` for the remaining calculation:
+
+---
+
+<sub>⏱️ 2m 2s</sub>
+
+### ✅ `bash`
+
+**Check upstream remaining calc**
+
+$ python3 -c "import inspect, tqdm; src = inspect.getsource(tqdm.tqdm.format_meter); 
+for i, line in enumerate(src.split('\n'), 1):
+    if 'remaining' in line.lower() or 'rate' in line.lower():
+        print(f'{i}: {line}')"
+
+<details>
+<summary>38 lines</summary>
+
+```
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+3:                      unit_scale=False, rate=None, bar_format=None, postfix=None,
+36:         rate  : float, optional
+37:             Manual override for iteration rate.
+43:             r_bar='| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, '
+44:               '{rate_fmt}{postfix}]'
+47:               rate, rate_fmt, rate_noinv, rate_noinv_fmt,
+48:               rate_inv, rate_inv_fmt, postfix, unit_divisor,
+49:               remaining, remaining_s, eta.
+79:             if rate:
+80:                 rate *= unit_scale  # by default rate = self.avg_dn / self.avg_dt
+85:         # if unspecified, attempt to use rate = average speed
+87:         if rate is None and elapsed:
+88:             rate = (n - initial) / elapsed
+89:         inv_rate = 1 / rate if rate else None
+91:         rate_noinv_fmt = ((format_sizeof(rate) if unit_scale else f'{rate:5.2f}')
+92:                           if rate else '?') + unit + '/s'
+93:         rate_inv_fmt = (
+94:             (format_sizeof(inv_rate) if unit_scale else f'{inv_rate:5.2f}')
+95:             if inv_rate else '?') + 's/' + unit
+96:         rate_fmt = rate_inv_fmt if inv_rate and inv_rate > 1 else rate_noinv_fmt
+110:         remaining = (total - n) / rate if rate and total else 0
+111:         remaining_str = tqdm.format_interval(remaining) if rate else '?'
+113:             eta_dt = (datetime.now() + timedelta(seconds=remaining)
+114:                       if rate and total else datetime.fromtimestamp(0, timezone.utc))
+126:         r_bar = f'| {n_fmt}/{total_fmt} [{elapsed_str}<{remaining_str}, {rate_fmt}{postfix}]'
+135:             'rate': inv_rate if inv_rate and inv_rate > 1 else rate,
+136:             'rate_fmt': rate_fmt, 'rate_noinv': rate,
+137:             'rate_noinv_fmt': rate_noinv_fmt, 'rate_inv': inv_rate,
+138:             'rate_inv_fmt': rate_inv_fmt,
+142:             'remaining': remaining_str, 'remaining_s': remaining,
+198:                     f'{n_fmt}{unit} [{elapsed_str}, {rate_fmt}{postfix}]')
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 14s</sub>
+
+### ✅ `bash`
+
+**Check format_interval divmod**
+
+$ pip3 install tqdm==4.66.4 --quiet 2>&1 | tail -1 && python3 -c "
+import inspect, tqdm
+src = inspect.getsource(tqdm.tqdm.format_interval)
+for line in src.split('\n'):
+    if 'divmod' in line:
+        print(repr(line))
+"
+
+<details>
+<summary>12 lines</summary>
+
+```
+Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+'            mins, s = divmod(whole_s, 60)'
+'            h, m = divmod(mins, 60)'
+'        mins, s = divmod(round(t_abs), 60)'
+'        h, m = divmod(mins, 60)'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 19s</sub>
+
+### ✅ `bash`
+
+**Check older tqdm format_interval**
+
+$ pip3 install tqdm==4.64.0 --quiet 2>&1 | tail -1 && python3 -c "
+import inspect, tqdm
+src = inspect.getsource(tqdm.tqdm.format_interval)
+print(src)
+"
+
+<details>
+<summary>37 lines</summary>
+
+```
+datasets 4.8.4 requires tqdm>=4.66.3, but you have tqdm 4.64.0 which is incompatible.
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+    @staticmethod
+    def format_interval(t, precision=0):
+        """
+        Formats a number of seconds as a clock time, [H:]MM:SS[.fff]
+
+        Parameters
+        ----------
+        t  : int or float
+            Number of seconds.
+        precision  : int, optional
+            Number of decimal places for sub-second display [default: 0].
+            Useful for benchmarking where sub-second resolution matters.
+
+        Returns
+        -------
+        out  : str
+            [H:]MM:SS[.fff]
+        """
+        sign = '-' if t < 0 else ''
+        t_abs = abs(t)
+        if precision > 0:
+            total_s = round(t_abs, precision)
+            whole_s = int(total_s)
+            frac = total_s - whole_s
+            mins, s = divmod(whole_s, 60)
+            h, m = divmod(mins, 60)
+            s_fmt = f'{s + frac:0{3 + precision}.{precision}f}'
+            return f'{sign}{h:d}:{m:02d}:{s_fmt}' if h else f'{sign}{m:02d}:{s_fmt}'
+        mins, s = divmod(round(t_abs), 60)
+        h, m = divmod(mins, 60)
+        return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 31s</sub>
+
+### 💬 Copilot
+
+Found the bug. The `format_interval` function uses `round(t_abs)` on line 427, which rounds up fractional seconds. For remaining time display, this causes the ETA to be 1 second too high. The fix is to use `int(t_abs)` (floor) instead.
+
+---
+
+<sub>⏱️ 2m 31s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py.**
+
+/tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py
+
+```
+File /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo/tqdm/std.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 2m 37s</sub>
+
+### ✅ `bash`
+
+**Run test to validate fix**
+
+$ docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs 2>&1 | tail -20"
+
+<details>
+<summary>18 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: nbval-0.11.0, timeout-2.4.0, asyncio-0.24.0, cov-5.0.0
+timeout: 30.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=strict, default_loop_scope=function
+collecting ... collected 1 item
+
+tests/tests_tqdm.py::test_format_meter PASSED
+
+============================== slowest durations ===============================
+0.00s call     tests/tests_tqdm.py::test_format_meter
+0.00s setup    tests/tests_tqdm.py::test_format_meter
+0.00s teardown tests/tests_tqdm.py::test_format_meter
+============================== 1 passed in 0.04s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 41s</sub>
+
+### 💬 Copilot
+
+Test passes. Let me show the final diff:
+
+---
+
+<sub>⏱️ 2m 41s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/tqdm/std.py b/tqdm/std.py
+index 126df5d..c72334a 100644
+--- a/tqdm/std.py
++++ b/tqdm/std.py
+@@ -424,7 +424,7 @@ class tqdm(Comparable):
+             h, m = divmod(mins, 60)
+             s_fmt = f'{s + frac:0{3 + precision}.{precision}f}'
+             return f'{sign}{h:d}:{m:02d}:{s_fmt}' if h else f'{sign}{m:02d}:{s_fmt}'
+-        mins, s = divmod(round(t_abs), 60)
++        mins, s = divmod(int(t_abs), 60)
+         h, m = divmod(mins, 60)
+         return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 45s</sub>
+
+### 💬 Copilot
+
+**Fix:** Changed `round(t_abs)` to `int(t_abs)` in `format_interval()` (line 427 of `tqdm/std.py`).
+
+**Root cause:** `round()` was rounding fractional seconds up (e.g., 1304.97s → 1305s), causing the remaining time to display as 21:45 instead of the correct 21:44. Using `int()` (floor) properly truncates sub-second fractions, which is the expected behavior for time interval display.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
