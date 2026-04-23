@@ -424,7 +424,7 @@ class tqdm(Comparable):
             h, m = divmod(mins, 60)
             s_fmt = f'{s + frac:0{3 + precision}.{precision}f}'
             return f'{sign}{h:d}:{m:02d}:{s_fmt}' if h else f'{sign}{m:02d}:{s_fmt}'
-        mins, s = divmod(round(t_abs), 60)
+        mins, s = divmod(int(t_abs), 60)
         h, m = divmod(mins, 60)
         return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
 
