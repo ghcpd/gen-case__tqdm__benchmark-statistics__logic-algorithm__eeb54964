@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo  (read & edit files here)
+- Docker container: bugbash-51319d1b  (test here, repo mounted at /repo)
+
+## Problem Statement
+## ETA / remaining time seems slightly off after recent update
+
+Hi there,
+
+I just updated tqdm to the latest version and noticed that the estimated remaining time shown in the progress bar seems to be a tiny bit different from what it used to be. I have a long-running data processing pipeline and I keep logs of the progress bar output. After upgrading, the remaining time displayed jumps up by about a second in some cases compared to what it used to show for the same workload.
+
+For example, I have a job that processes about 1000 items. When it's around 23% done after about 6-7 minutes, the ETA used to show something like 21 minutes and 44 seconds remaining. Now it's showing 21 minutes and 45 seconds for what appears to be the exact same processing rate and progress. It's not a huge deal but it's causing my monitoring scripts to flag differences in the output, and a colleague mentioned the same thing independently.
+
+I'm running Python 3.8 on Ubuntu. I don't think I changed anything else in my environment recently — just the tqdm upgrade. Could this be related to some floating point handling change in a newer Python version, or maybe some dependency that got pulled in? I tried downgrading back to the previous version and the old numbers come back, so it's definitely something in the new tqdm release.
+
+It's a minor cosmetic thing but it's breaking our regression tests that compare progress output. Would appreciate any insight into what might have changed.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-51319d1b bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-51319d1b bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__tqdm__benchmark-statistics__logic-algorithm__eeb54964_claude-opus-4.6_wbn0pyf9/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
